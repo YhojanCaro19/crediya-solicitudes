@@ -1,0 +1,43 @@
+server:
+  port: ${SERVER_PORT:8081}
+
+spring:
+  application:
+    name: crediya-solicitudes
+  r2dbc:
+    url: ${DB_URL:r2dbc:postgresql://localhost:5433/solicitudes}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  sql:
+    init:
+      mode: always
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    default-property-inclusion: non_null
+
+seguridad:
+  jwt:
+    secreto: ${JWT_SECRET:Y3JlZGl5YS1jbGF2ZS1zZWNyZXRhLXBhcmEtZmlybWFyLWxvcy10b2tlbnMtand0LTIwMjY=}
+
+servicios:
+  autenticacion:
+    url: ${AUTENTICACION_URL:http://localhost:8080}
+    timeout-ms: ${AUTENTICACION_TIMEOUT_MS:5000}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    co.com.crediya: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n"
